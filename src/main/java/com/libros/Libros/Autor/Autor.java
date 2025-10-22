@@ -1,5 +1,7 @@
 package com.libros.Libros.Autor;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.libros.Libros.Autor.direccion.Direccion;
 import com.libros.Libros.AutorLibro.AutorLibro;
@@ -31,11 +33,13 @@ public class Autor {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_editorial")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private Editorial editorial;
 
     @OneToOne(mappedBy = "autor", cascade = CascadeType.ALL)
     private Direccion direccion;
 
     @OneToMany(mappedBy = "autor")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private List<AutorLibro> autorLibro;
 }

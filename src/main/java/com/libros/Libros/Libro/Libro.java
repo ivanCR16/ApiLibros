@@ -1,5 +1,6 @@
 package com.libros.Libros.Libro;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.libros.Libros.AutorLibro.AutorLibro;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -26,5 +27,6 @@ public class Libro {
     private String resumen;
 
     @OneToMany(mappedBy = "libro")
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private List<AutorLibro> autorLibro;
 }

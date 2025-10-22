@@ -38,7 +38,6 @@ public class DireccionController {
     @PostMapping
     public ResponseEntity<Direccion> create(@RequestBody Direccion direccion, UriComponentsBuilder ucb) {
         Optional<Autor> autorOpcional = autorRepository.findById(direccion.getAutor().getIdAutor());
-
         if (!autorOpcional.isPresent()) {
             return ResponseEntity.unprocessableEntity().build();
         }

@@ -1,5 +1,8 @@
 package com.libros.Libros.Editorial;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.libros.Libros.Autor.Autor;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -13,7 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-@ToString
+@ToString()
 @Entity
 @Table(name = "editorial")
 public class Editorial {

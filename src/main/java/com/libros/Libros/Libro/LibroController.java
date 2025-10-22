@@ -42,7 +42,6 @@ public class LibroController {
     @PutMapping("/{idLibro}")
     public ResponseEntity<Void> update(@PathVariable Long idLibro, @RequestBody Libro libroAct) {
         Libro libroAnt = libroRepository.findById(idLibro).get();
-        System.out.println(libroAnt);
         if(libroAnt != null) {
             libroAct.setIdLibro(libroAnt.getIdLibro());
             libroRepository.save(libroAct);
